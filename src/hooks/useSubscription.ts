@@ -9,6 +9,7 @@ export default function useSubscription(){
 
     const findSubscriptions = async (requestBody: any) => {
         const response: any = await client.fetch("secure/mobile/insurance/subscription-list/v1", {}, requestBody );
+        console.log("Souscriptions d'assurance",JSON.stringify(response, null, 2));
         setSouscriptions(response.result.subscriptions ?? ([] as Souscription[]));
     }
     return {
